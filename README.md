@@ -112,10 +112,41 @@ Open the page and check:
 
 ---
 
+## 5. `target-2029.html` — the online course page
+
+A second landing page for the **Target 2029** online batch: Sainik School & RMS
+pre-foundation for Class 6 and Class 9 entry, 13.5 months, starting **04 January 2027**.
+With `cleanUrls` it serves at `/target-2029`.
+
+It is the same single-file build as `index.html` — the same design tokens, the same icon
+sprite, the same nav, ticker, reveal-on-scroll and sticky mobile bar — so the two pages stay
+visually identical. It has its own `const WEDA = { … }` block near the bottom.
+
+```js
+batchStart: "04 January 2027",
+whatsapp:   "918279860459",               // Target 2029 enquiry number
+crmFormUrl: "https://crm.thewinningedge.co.in/form.html",
+```
+
+**No fee, amount, discount or payment plan appears on this page**, exactly as on
+`index.html`. A counsellor settles the fee with the parent off the page. Every button —
+Register Now, Enquire for Class 6 / 9 — opens the CRM enquiry form.
+
+Six sections, kept deliberately short: hero → who can join → course features → online
+support → admission → final call. The feature cards are icon and title only; the numbers
+that matter (39+ weekly tests, 13 monthly, 5 mocks, 5 past papers) sit in the strip below
+them rather than being repeated in prose.
+
+There is no video section: the course broadcast listed a "Course Overview" video but gave
+no link. Drop one in by copying the `.video-card` block out of `index.html`.
+
+---
+
 ## Structure
 
 ```
 index.html                  the whole page — config block near the bottom
+target-2029.html            Target 2029 online batch — its own config block
 privacy.html  terms.html  refund.html
 assets/                     hero-cadets · sainik-cadets · rms-cadets · video-thumb
 vercel.json  package.json
