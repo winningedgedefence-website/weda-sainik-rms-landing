@@ -112,25 +112,31 @@ Open the page and check:
 
 ---
 
-## 5. `target-2029.html` — the online course page
+## 5. `online-course.html` — the online course page
 
-A second landing page for the **Target 2029** online batch: Sainik School & RMS
-pre-foundation for Class 6 and Class 9 entry, 13.5 months, starting **04 January 2027**.
-With `cleanUrls` it serves at `/target-2029`.
+A second landing page for the online pre-foundation course: Sainik School & RMS entrance
+for Class 6th and Class 9th entry. With `cleanUrls` it serves at `/online-course`.
 
 It is the same single-file build as `index.html` — the same design tokens, the same icon
 sprite, the same nav, ticker, reveal-on-scroll and sticky mobile bar — so the two pages stay
 visually identical. It has its own `const WEDA = { … }` block near the bottom.
 
 ```js
-batchStart: "04 January 2027",
-whatsapp:   "918279860459",               // Target 2029 enquiry number
+whatsapp:   "918279860459",               // online course enquiry number
 crmFormUrl: "https://crm.thewinningedge.co.in/form.html",
 ```
 
-**No fee, amount, discount or payment plan appears on this page**, exactly as on
-`index.html`. A counsellor settles the fee with the parent off the page. Every button —
-Register Now, Enquire for Class 6 / 9 — opens the CRM enquiry form.
+**It is deliberately evergreen.** No batch date, start date, year, duration or fee appears
+anywhere on it — not in the copy, not in the title, not in the structured data. The same
+page therefore serves every intake and never goes stale, which is why it is named for the
+course and not for a batch. The counsellor gives the parent the dates on the call.
+
+**No fee, amount, discount or payment plan appears on this page** either, exactly as on
+`index.html`. Every button — Register Now, Enquire for Class 6 / 9 — opens the CRM enquiry
+form.
+
+Eligibility is written by class, not by year ("currently in Class 3" → Class 6 entry,
+"currently in Class 6" → Class 9 entry), so it stays true for every batch.
 
 Six sections, kept deliberately short: hero → who can join → course features → online
 support → admission → final call. The feature cards are icon and title only; the numbers
@@ -146,7 +152,7 @@ no link. Drop one in by copying the `.video-card` block out of `index.html`.
 
 ```
 index.html                  the whole page — config block near the bottom
-target-2029.html            Target 2029 online batch — its own config block
+online-course.html          online course page — evergreen, its own config block
 privacy.html  terms.html  refund.html
 assets/                     hero-cadets · sainik-cadets · rms-cadets · video-thumb
 vercel.json  package.json
