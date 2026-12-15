@@ -148,11 +148,55 @@ no link. Drop one in by copying the `.video-card` block out of `index.html`.
 
 ---
 
+## 6. `crash-course.html` — the 40-day crash course page
+
+A campaign page for the 40-day online crash course for the **Sainik School Class 6th**
+entrance. With `cleanUrls` it serves at `/crash-course`. Same single-file build and same
+design system as the other two pages.
+
+**This page is dated on purpose**, and is the exception to the rule that governs
+`online-course.html`. A crash course is sold on its start date, so the dates are the
+offer, not decoration. They live in three fields at the top of the config block:
+
+```js
+batchStartShow: "21 December",                 // shown on the page
+batchStartISO:  "2026-12-21T00:00:00+05:30",   // drives the countdown
+liveShow:       "19 December",                 // the YouTube live session
+```
+
+Change those for the next run and the hero, the countdown and the live card all follow.
+The three dated strings written into the copy (hero image tag, the join steps, the live
+card) still need editing by hand.
+
+**The WhatsApp keyword is the whole funnel.** The campaign asks parents to send the words
+*21 December*, so every WhatsApp button on the page opens a chat with exactly that text
+already typed:
+
+```js
+whatsapp:  "917417656633",
+waKeyword: "21 December",
+```
+
+Keep `waKeyword` identical to the words in the campaign creative — the office sorts leads
+by that word. There is no CRM form and no fee on this page; a counsellor settles both on
+the call back.
+
+**The countdown expires safely.** Once `batchStartISO` passes, the countdown removes
+itself and a line appears in its place reading "This batch has started — WhatsApp us about
+the next one", so a page left up after the batch begins never counts down to a date that
+is gone.
+
+Five sections: hero → what the 40 days cover → the live session → how to join → final
+call.
+
+---
+
 ## Structure
 
 ```
 index.html                  the whole page — config block near the bottom
 online-course.html          online course page — evergreen, its own config block
+crash-course.html           40-day crash course — dated on purpose, WhatsApp keyword
 privacy.html  terms.html  refund.html
 assets/                     hero-cadets · sainik-cadets · rms-cadets · video-thumb
 vercel.json  package.json
