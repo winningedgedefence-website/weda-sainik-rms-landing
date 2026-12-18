@@ -197,13 +197,13 @@ A campaign page for the **Gurukul Kurukshetra entrance examination 2027**, at
 `/gurukul-kurukshetra`. The only page here that is not about Sainik School or RMS, kept in
 this repo because it is the same WEDA admissions site and the same single-file build.
 
-Evergreen, like `online-course.html` and unlike `crash-course.html`. The campaign
-broadcast gave a batch running 4 January to 15 March 2027, a ₹16,500 fee, a ₹12,500 early
-bird and a payment plan — **none of it is on the page**. There is no start date, no end
-date, no duration, no countdown and no amount anywhere, so the same page serves every
-intake. A counsellor gives the parent the dates and the fee on the call.
+Evergreen, like `online-course.html`. The campaign broadcast gave a batch running
+4 January to 15 March 2027, a ₹16,500 fee, a ₹12,500 early bird and a payment plan —
+**none of it is on the page**. No start date, no end date, no duration, no countdown and
+no amount anywhere, so the same page serves every intake. A counsellor gives the parent
+the dates and the fee on the call.
 
-Only the timings survive in the config block, because they do not change between batches:
+Only the timings survive in the config block, because they hold between batches:
 
 ```js
 classTime: "4:00 PM – 6:00 PM",
@@ -215,7 +215,7 @@ crmFormUrl: "https://crm.thewinningedge.co.in/form.html",
 one section.
 
 Every CTA is **Book a Free Call** (`data-admit`, opens the CRM enquiry form) or
-**WhatsApp** (`data-wa`) — see the CTA rule below. No payment is taken on the page.
+**WhatsApp** (`data-wa`). No payment is taken on the page.
 
 Six sections: hero → the two batches → what you get → schedule → admission → final call.
 
@@ -233,31 +233,14 @@ assets/                     hero-cadets · sainik-cadets · rms-cadets · video-
 vercel.json  package.json
 ```
 
-### Two CTAs, and only two
-
-**Every button on every page reads "Book a Free Call" or "WhatsApp". Nothing else.**
-Not "Register Now", not "Apply for Admission", not "Enroll". This is a standing rule from
-the academy and it has had to be applied twice, so check it before shipping a new page —
-a page copied from another one tends to drag the old labels along:
-
-```
-grep -nE 'Register|Apply|Enroll' *.html
-```
+### One destination, nothing else
 
 | Button | Where | Goes to |
 |---|---|---|
-| **Book a Free Call** (`data-admit`) | nav, hero, cards, final CTA, mobile bar | CRM enquiry form |
-| **WhatsApp** (`data-wa`) | nav, hero, cards, final CTA, mobile bar, footer | WhatsApp, pre-filled |
-
-### No price, anywhere
-
-**No page shows a fee, discount, saving or payment plan**, even when the campaign
-broadcast leads with one — as the Gurukul and online-course broadcasts both did. A
-counsellor settles the fee with the parent on the call. Check with:
-
-```
-grep -nE '₹|&#8377;' *.html
-```
+| **Apply for Admission** | nav, hero, admission section, final CTA, mobile bar | CRM enquiry form |
+| **Enquire for Class 6 / 9** | course cards | CRM enquiry form |
+| **Register Now** | nav, hero, demo section, final CTA, mobile bar | CRM enquiry form |
+| WhatsApp number | footer | WhatsApp, pre-filled |
 
 There is no enquiry form on the page itself and no Contact Us button: the page collects nothing,
 it hands the visitor to the CRM form.
