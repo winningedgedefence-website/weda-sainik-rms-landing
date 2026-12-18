@@ -191,12 +191,45 @@ call.
 
 ---
 
+## 7. `gurukul-kurukshetra.html` — the Gurukul Kurukshetra entrance page
+
+A campaign page for the **Gurukul Kurukshetra entrance examination 2027**, at
+`/gurukul-kurukshetra`. The only page here that is not about Sainik School or RMS, kept in
+this repo because it is the same WEDA admissions site and the same single-file build.
+
+Dated and priced on purpose, like `crash-course.html`. The batch, the timings and the fee
+all live at the top of the config block:
+
+```js
+batchStartISO: "2027-01-04T16:00:00+05:30",   // drives the countdown (first class)
+feeFull:  "₹16,500",   feeEarly: "₹12,500",
+feeSaving: "₹4,000",   registration: "₹1,000",
+```
+
+`feeNow` and `feeWas` on the page are filled from `feeEarly` and `feeFull`, so changing
+those two values updates the price and the struck-through price together. Drop `feeEarly`
+and set `feeNow` to the full fee to run the batch without an offer.
+
+**The early bird has no deadline on the page**, because the campaign broadcast gave none —
+it carried an asterisk with nothing attached. Add the date to the copy once the academy
+sets it, or the offer reads as open-ended.
+
+**Two batches, not two pages:** Class 6 & 7 and Class 8 & 9 are shown as a pair of cards in
+one section. Every button is WhatsApp; there is no CRM form and no payment is taken on the
+page.
+
+Six sections: hero → the two batches → what you get → schedule → fee and registration →
+final call.
+
+---
+
 ## Structure
 
 ```
 index.html                  the whole page — config block near the bottom
 online-course.html          online course page — evergreen, its own config block
 crash-course.html           40-day crash course — dated on purpose, WhatsApp keyword
+gurukul-kurukshetra.html    Gurukul Kurukshetra entrance 2027 — dated and priced
 privacy.html  terms.html  refund.html
 assets/                     hero-cadets · sainik-cadets · rms-cadets · video-thumb
 vercel.json  package.json
