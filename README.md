@@ -197,29 +197,27 @@ A campaign page for the **Gurukul Kurukshetra entrance examination 2027**, at
 `/gurukul-kurukshetra`. The only page here that is not about Sainik School or RMS, kept in
 this repo because it is the same WEDA admissions site and the same single-file build.
 
-Dated and priced on purpose, like `crash-course.html`. The batch, the timings and the fee
-all live at the top of the config block:
+Evergreen, like `online-course.html` and unlike `crash-course.html`. The campaign
+broadcast gave a batch running 4 January to 15 March 2027, a ₹16,500 fee, a ₹12,500 early
+bird and a payment plan — **none of it is on the page**. There is no start date, no end
+date, no duration, no countdown and no amount anywhere, so the same page serves every
+intake. A counsellor gives the parent the dates and the fee on the call.
+
+Only the timings survive in the config block, because they do not change between batches:
 
 ```js
-batchStartISO: "2027-01-04T16:00:00+05:30",   // drives the countdown (first class)
-feeFull:  "₹16,500",   feeEarly: "₹12,500",
-feeSaving: "₹4,000",   registration: "₹1,000",
+classTime: "4:00 PM – 6:00 PM",
+classDays: "Monday to Friday",
+crmFormUrl: "https://crm.thewinningedge.co.in/form.html",
 ```
 
-`feeNow` and `feeWas` on the page are filled from `feeEarly` and `feeFull`, so changing
-those two values updates the price and the struck-through price together. Drop `feeEarly`
-and set `feeNow` to the full fee to run the batch without an offer.
-
-**The early bird has no deadline on the page**, because the campaign broadcast gave none —
-it carried an asterisk with nothing attached. Add the date to the copy once the academy
-sets it, or the offer reads as open-ended.
-
 **Two batches, not two pages:** Class 6 & 7 and Class 8 & 9 are shown as a pair of cards in
-one section. Every button is WhatsApp; there is no CRM form and no payment is taken on the
-page.
+one section.
 
-Six sections: hero → the two batches → what you get → schedule → fee and registration →
-final call.
+Every CTA is **Book a Free Call** (`data-admit`, opens the CRM enquiry form) or
+**WhatsApp** (`data-wa`) — see the CTA rule below. No payment is taken on the page.
+
+Six sections: hero → the two batches → what you get → schedule → admission → final call.
 
 ---
 
@@ -229,20 +227,37 @@ final call.
 index.html                  the whole page — config block near the bottom
 online-course.html          online course page — evergreen, its own config block
 crash-course.html           40-day crash course — dated on purpose, WhatsApp keyword
-gurukul-kurukshetra.html    Gurukul Kurukshetra entrance 2027 — dated and priced
+gurukul-kurukshetra.html    Gurukul Kurukshetra entrance — evergreen, no fee
 privacy.html  terms.html  refund.html
 assets/                     hero-cadets · sainik-cadets · rms-cadets · video-thumb
 vercel.json  package.json
 ```
 
-### One destination, nothing else
+### Two CTAs, and only two
+
+**Every button on every page reads "Book a Free Call" or "WhatsApp". Nothing else.**
+Not "Register Now", not "Apply for Admission", not "Enroll". This is a standing rule from
+the academy and it has had to be applied twice, so check it before shipping a new page —
+a page copied from another one tends to drag the old labels along:
+
+```
+grep -nE 'Register|Apply|Enroll' *.html
+```
 
 | Button | Where | Goes to |
 |---|---|---|
-| **Apply for Admission** | nav, hero, admission section, final CTA, mobile bar | CRM enquiry form |
-| **Enquire for Class 6 / 9** | course cards | CRM enquiry form |
-| **Register Now** | nav, hero, demo section, final CTA, mobile bar | CRM enquiry form |
-| WhatsApp number | footer | WhatsApp, pre-filled |
+| **Book a Free Call** (`data-admit`) | nav, hero, cards, final CTA, mobile bar | CRM enquiry form |
+| **WhatsApp** (`data-wa`) | nav, hero, cards, final CTA, mobile bar, footer | WhatsApp, pre-filled |
+
+### No price, anywhere
+
+**No page shows a fee, discount, saving or payment plan**, even when the campaign
+broadcast leads with one — as the Gurukul and online-course broadcasts both did. A
+counsellor settles the fee with the parent on the call. Check with:
+
+```
+grep -nE '₹|&#8377;' *.html
+```
 
 There is no enquiry form on the page itself and no Contact Us button: the page collects nothing,
 it hands the visitor to the CRM form.

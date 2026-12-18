@@ -568,7 +568,7 @@ footer ul a:hover{color:var(--red)}
         <a href="#admission">Admission</a>
       </nav>
       <div class="nav-cta">
-        <a href="#" class="btn btn-ink btn-sm hide-md" data-admit>Register Now</a>
+        <a href="#" class="btn btn-ink btn-sm hide-md" data-admit>Book a Free Call</a>
         <a class="btn btn-red btn-sm" data-wa href="#" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24"><use href="#i-wa"/></svg> WhatsApp</a>
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu"><span></span></button>
       </div>
@@ -579,7 +579,7 @@ footer ul a:hover{color:var(--red)}
         <a href="#support">Online Support</a>
         <a href="#admission">Admission</a>
         <div class="mm-cta">
-          <a href="#" class="btn btn-ink btn-sm" data-admit>Register Now</a>
+          <a href="#" class="btn btn-ink btn-sm" data-admit>Book a Free Call</a>
         </div>
       </div>
     </div>
@@ -601,7 +601,7 @@ footer ul a:hover{color:var(--red)}
           <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg> Study Material on the WEDA App</li>
         </ul>
         <div class="hero-cta">
-          <a href="#" class="btn btn-red btn-lg" data-admit>Register Now <span class="ar">&rarr;</span></a>
+          <a href="#" class="btn btn-red btn-lg" data-admit>Book a Free Call <span class="ar">&rarr;</span></a>
           <a class="btn btn-ghost btn-lg" data-wa href="#" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Chat on WhatsApp</a>
         </div>
         <div class="hero-trust">
@@ -723,7 +723,7 @@ footer ul a:hover{color:var(--red)}
         <div class="clock">6:00 PM<br>&ndash; 8:00 PM</div>
         <div class="days">Monday to Friday</div>
         <p class="tnote">Saturdays are kept for <b>personality development</b>. Every class is recorded.</p>
-        <a href="#" class="btn btn-red btn-block" data-admit style="margin-top:22px">Register Now <span class="ar">&rarr;</span></a>
+        <a href="#" class="btn btn-red btn-block" data-admit style="margin-top:22px">Book a Free Call <span class="ar">&rarr;</span></a>
       </aside>
     </div>
   </div>
@@ -749,7 +749,7 @@ footer ul a:hover{color:var(--red)}
         <div class="amt">OPEN</div>
         <div class="lbl">Online &middot; Class 6th &amp; 9th</div>
         <p class="note">Tell us about your child and a counsellor will take you through the next batch, the schedule, the material and the fee.</p>
-        <a href="#" class="btn btn-red btn-lg btn-block" data-admit>Register Now <span class="ar">&rarr;</span></a>
+        <a href="#" class="btn btn-red btn-lg btn-block" data-admit>Book a Free Call <span class="ar">&rarr;</span></a>
         <div class="secure"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg> Enquiry goes straight to the WEDA office</div>
       </div>
     </div>
@@ -763,9 +763,9 @@ footer ul a:hover{color:var(--red)}
     <div class="rv" style="position:relative;z-index:1">
       <div class="eyebrow" style="justify-content:center"><span class="dot"></span><span class="num">05 &mdash; YOUR NEXT STEP</span></div>
       <h2>A DISCIPLINED FUTURE <span class="r">STARTS EARLY.</span></h2>
-      <p>Register now and a counsellor will call you with the schedule and the next steps.</p>
+      <p>Book a free call and a counsellor will take you through the schedule and the next steps.</p>
       <div class="fb">
-        <a href="#" class="btn btn-wht btn-lg" data-admit>Register Now</a>
+        <a href="#" class="btn btn-wht btn-lg" data-admit>Book a Free Call</a>
         <a class="btn btn-red btn-lg" data-wa href="#" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24"><use href="#i-wa"/></svg> Chat on WhatsApp</a>
       </div>
       <div class="scroll-dot" style="transform:rotate(180deg)"><i></i></div>
@@ -829,7 +829,7 @@ footer ul a:hover{color:var(--red)}
 
 <!-- sticky mobile bar -->
 <div class="mbar">
-  <a href="#" class="btn btn-ghost btn-sm" data-admit>Register Now</a>
+  <a href="#" class="btn btn-ghost btn-sm" data-admit>Book a Free Call</a>
   <a class="btn btn-red btn-sm" data-wa href="#" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24"><use href="#i-wa"/></svg> WhatsApp</a>
 </div>
 
@@ -865,7 +865,7 @@ const WEDA = {
   refundUrl:  "refund.html",
 
   // ---- CRM enquiry form ----------------------------------------
-  // Every Register Now and Enquire button opens this, so the lead
+  // Every Book a Free Call and Enquire button opens this, so the lead
   // lands straight in the CRM. Change it here and everywhere follows.
   crmFormUrl: "https://crm.thewinningedge.co.in/form.html",
 
@@ -899,7 +899,7 @@ const WEDA = {
   set("lRefund",  {href: WEDA.refundUrl});
   const yr = document.getElementById("yr"); if(yr) yr.textContent = new Date().getFullYear();
 
-  // REGISTER NOW / ENQUIRE -> the CRM enquiry form
+  // BOOK A FREE CALL / ENQUIRE -> the CRM enquiry form
   $$("[data-admit],[data-enquire]").forEach(a=>{
     a.setAttribute("href", WEDA.crmFormUrl);
     a.setAttribute("target", "_blank");
